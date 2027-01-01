@@ -1,6 +1,6 @@
 {
   "name": "se-team",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "displayName": "SE Team",
   "description": "Ten specialist agents that take software from idea to release: requirements, planning, architecture, test-first development, review, security, system testing, release testing and operations. Scales to the size of the job and stops for your approval.",
   "author": {
@@ -15,7 +15,7 @@
     "release",
     "agents"
   ],
-  "homepage": "https://github.com/syed-imadulla/SE-Team",
+  "homepage": "https://syed-imadulla.github.io/SE-Team/",
   "repository": "https://github.com/syed-imadulla/SE-Team",
   "license": "MIT"
 }

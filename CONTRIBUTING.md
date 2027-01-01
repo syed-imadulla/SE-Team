@@ -29,7 +29,7 @@ scripts/
 └── common.py          finds the project folder and recognises test files
 tests/                 tests for the scripts, agent files and links
 examples/              real output from a trial run
-docs/                  install guide, prompts, course map, sources
+docs/                  install guide, prompts, course map, sources, and the website (index.html)
 ```
 
 ## Common changes

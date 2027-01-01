@@ -9,13 +9,13 @@
 A Claude Code plugin with **ten specialist agents** that take software from idea to release.<br>
 One writes the requirements, one writes the tests, one writes the code, and a different one checks it.
 
-[![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-D97757?logo=anthropic&logoColor=white)](#-install)
-[![Agents](https://img.shields.io/badge/agents-10-1f3a5f)](#-the-team)
-[![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsyed-imadulla%2FSE-Team%2Fmain%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=1f3a5f)](CHANGELOG.md)
+[![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-ce4a1c?logo=anthropic&logoColor=white)](#-install)
+[![Agents](https://img.shields.io/badge/agents-10-0c8d90)](#-the-team)
+[![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsyed-imadulla%2FSE-Team%2Fmain%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=0c8d90)](CHANGELOG.md)
 [![Checks](https://github.com/syed-imadulla/SE-Team/actions/workflows/check.yml/badge.svg)](https://github.com/syed-imadulla/SE-Team/actions/workflows/check.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-0b4347)](LICENSE)
 
-[Install](#-install) · [Prompts](docs/PROMPTS.md) · [Worked example](examples/README.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
+[Website](https://syed-imadulla.github.io/SE-Team/) · [Install](#-install) · [Prompts](docs/PROMPTS.md) · [Worked example](examples/README.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
 
 </div>
 

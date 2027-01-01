@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2 (2027-01-01)
+- **New website**: [syed-imadulla.github.io/SE-Team](https://syed-imadulla.github.io/SE-Team/), with a small game where you try to catch an AI cheating on its tests.
+- **New logo, favicon and plugin icon**: an S made of three stripes, for plan, prove and ship.
+
 ## 0.3.1 (2027-01-01)
 - **The repository is now called SE-Team.** All links and install commands use the new name. Old links still redirect.
 - **Requirements must name the supported versions and systems.** The expense splitter only runs on Python 3.14, because that was the version on the machine that built it. Our automatic checks failed on 3.13 and showed us.

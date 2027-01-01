@@ -11,8 +11,8 @@ One writes the requirements, one writes the tests, one writes the code, and a di
 
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-D97757?logo=anthropic&logoColor=white)](#-install)
 [![Agents](https://img.shields.io/badge/agents-10-1f3a5f)](#-the-team)
-[![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsyed-imadulla%2Fsoftware-engg-%2Fmain%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=1f3a5f)](CHANGELOG.md)
-[![Checks](https://github.com/syed-imadulla/software-engg-/actions/workflows/check.yml/badge.svg)](https://github.com/syed-imadulla/software-engg-/actions/workflows/check.yml)
+[![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsyed-imadulla%2FSE-Team%2Fmain%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=1f3a5f)](CHANGELOG.md)
+[![Checks](https://github.com/syed-imadulla/SE-Team/actions/workflows/check.yml/badge.svg)](https://github.com/syed-imadulla/SE-Team/actions/workflows/check.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 [Install](#-install) · [Prompts](docs/PROMPTS.md) · [Worked example](examples/README.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
@@ -70,7 +70,7 @@ Your main Claude session is the lead. It picks who works, passes files between t
 In Claude Code:
 
 ```text
-/plugin marketplace add syed-imadulla/software-engg-
+/plugin marketplace add syed-imadulla/SE-Team
 /plugin install se-team@se-team-marketplace
 ```
 

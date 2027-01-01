@@ -7,14 +7,14 @@ SE Team is a plugin for [Claude Code](https://code.claude.com/docs). You need Cl
 Inside Claude Code:
 
 ```text
-/plugin marketplace add syed-imadulla/software-engg-
+/plugin marketplace add syed-imadulla/SE-Team
 /plugin install se-team@se-team-marketplace
 ```
 
 Or in a terminal:
 
 ```bash
-claude plugin marketplace add syed-imadulla/software-engg-
+claude plugin marketplace add syed-imadulla/SE-Team
 claude plugin install se-team@se-team-marketplace
 ```
 
@@ -23,9 +23,9 @@ Then start a **new** session in your project folder and type `/se-team:build`.
 ## Try it without installing
 
 ```bash
-git clone https://github.com/syed-imadulla/software-engg-.git
+git clone https://github.com/syed-imadulla/SE-Team.git
 cd your-project
-claude --plugin-dir /path/to/software-engg-
+claude --plugin-dir /path/to/SE-Team
 ```
 
 It loads for that session only.

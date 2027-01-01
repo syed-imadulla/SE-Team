@@ -60,11 +60,11 @@ Output from a Full run on 1 January 2027, with the same Claude Code version and 
 
 It took 16 agent runs, 28 minutes and $4.01, as shown by Claude Code. We also checked it separately: 12 random sets of expenses all settled to exactly zero.
 
-**What it got wrong:** the release tester noticed that `status.json` was out of date, and the log showed agents writing files through the shell. Version 0.3.0 fixes both.
+**What it got wrong:** the release tester noticed that `status.json` was out of date, and the log showed agents writing files through the shell. Version 0.3.0 changes the instructions for both, and the next trial showed neither problem.
 
 ```bash
 cd examples/expense-splitter
 python3 -m unittest discover -s tests
 ```
 
-These tests were written and run on Linux only.
+These tests need **Python 3.14** and were only run on Linux. The agents chose 3.14 because it was on the machine, and nobody asked whether older versions mattered. From version 0.3.1, the requirements engineer must settle that first.

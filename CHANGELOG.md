@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1 (2027-01-01)
+- **The repository is now called SE-Team.** All links and install commands use the new name. Old links still redirect.
+- **Requirements must name the supported versions and systems.** The expense splitter only runs on Python 3.14, because that was the version on the machine that built it. Our automatic checks failed on 3.13 and showed us.
+- The automatic checks now run that example on Python 3.14.
+
 ## 0.3.0 (2027-01-01)
 Every agent and every command has now been run live. The trials found two faults, both fixed.
 

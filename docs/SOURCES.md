@@ -28,6 +28,6 @@ These shaped the design, including the ones that argue against using many agents
 
 ## What is our own judgment
 
-The line between Small, Standard and Full, the limit of two repair rounds, the 400-word reports and the choice of ten roles are not measured. They are sensible starting points. If you find better ones, [open an issue](https://github.com/syed-imadulla/software-engg-/issues).
+The line between Small, Standard and Full, the limit of two repair rounds, the 400-word reports and the choice of ten roles are not measured. They are sensible starting points. If you find better ones, [open an issue](https://github.com/syed-imadulla/SE-Team/issues).
 
 We found no controlled test of a ten-role team like this one. See the [evidence table](../README.md#-evidence) for what has been tried.

@@ -1,0 +1,21 @@
+{
+  "name": "se-team",
+  "version": "0.2.0",
+  "displayName": "SE Team",
+  "description": "Ten specialist agents that take software from idea to release: requirements, planning, architecture, test-first development, review, security, system testing, release testing and operations. Scales to the size of the job and stops for your approval.",
+  "author": {
+    "name": "Syed Imadulla",
+    "url": "https://github.com/syed-imadulla"
+  },
+  "keywords": [
+    "software-engineering",
+    "tdd",
+    "requirements",
+    "testing",
+    "release",
+    "agents"
+  ],
+  "homepage": "https://github.com/syed-imadulla/software-engg-",
+  "repository": "https://github.com/syed-imadulla/software-engg-",
+  "license": "MIT"
+}

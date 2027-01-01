@@ -1,0 +1,19 @@
+{
+  "name": "se-team-marketplace",
+  "description": "SE Team: a software engineering team for Claude Code",
+  "owner": {
+    "name": "Syed Imadulla"
+  },
+  "plugins": [
+    {
+      "name": "se-team",
+      "source": "./",
+      "description": "Ten specialist software engineering agents and the workflow that coordinates them.",
+      "author": {
+        "name": "Syed Imadulla"
+      },
+      "homepage": "https://github.com/syed-imadulla/software-engg-",
+      "repository": "https://github.com/syed-imadulla/software-engg-"
+    }
+  ]
+}

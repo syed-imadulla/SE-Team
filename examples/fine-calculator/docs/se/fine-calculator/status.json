@@ -1,0 +1,10 @@
+{
+  "task": "fine calculator",
+  "route": "Standard",
+  "start_commit": "fe291b8",
+  "commit_allowed": false,
+  "gate1": "approved in advance by user",
+  "phase": "done",
+  "review": "PASS (one minor, one nit, not fixed)",
+  "test_lock_digest": "b423f32a1bf1138c"
+}

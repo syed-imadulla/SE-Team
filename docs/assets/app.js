@@ -53,7 +53,7 @@
 
   /* Sections arrive once */
   if (!calm) {
-    const late = $$('main h2, .sub, .case > *, .controls, .board > *, .keys > div, .scores, .terminal, details')
+    const late = $$('main h2, .sub, .case > *, .controls, .board > *, .keys > div, .scores, .terminal, .cart, details, .answer')
       .filter((el) => el.getBoundingClientRect().top > innerHeight);
     const watch = new IntersectionObserver((hits) => {
       hits.filter((h) => h.isIntersecting).forEach((h, i) => {
@@ -75,38 +75,37 @@
     'The test used to expect 100. Now any number above zero will do, so the wrong answer, 50, slips through. The test lock catches this too.'
   ];
   const lines = $$('#code button');
-  const notes = $('#notes');
-  const hint = notes.innerHTML;
+  const say = $('#say');
+  const slots = $$('#slots li');
+  const hint = say.textContent;
+  const empty = slots.map((li) => li.textContent);
   const found = new Set();
 
-  function note(text, cls) {
-    $$('.soft', notes).forEach((p) => p.remove());
-    notes.append(make('p', text, cls));
-  }
   function catchIt(i) {
     if (found.has(i)) return;
-    if (!found.size) notes.textContent = '';
     found.add(i);
     lines.filter((b) => b.dataset.cheat === String(i)).forEach((b) => { b.classList.remove('clean'); b.classList.add('caught'); });
-    note(CHEATS[i], 'hit');
+    slots[i].textContent = CHEATS[i];
+    slots[i].classList.add('hit');
     $('#found').textContent = found.size;
-    if (found.size === CHEATS.length) note('That is all three. The tests passed, and the calculator was still wrong.', 'all');
+    say.textContent = found.size === CHEATS.length
+      ? 'That is all three. The tests passed, and the calculator was still wrong.'
+      : 'Caught one. Keep looking.';
   }
   lines.forEach((b) => b.addEventListener('click', () => {
     if (b.dataset.cheat) return catchIt(Number(b.dataset.cheat));
     if (found.size === CHEATS.length) return;
-    const wrongRate = b.textContent.includes('days * 2');
     b.classList.add('clean');
-    if (!found.size) notes.textContent = '';
-    note(wrongRate
+    say.textContent = b.textContent.includes('days * 2')
       ? 'Good eye. This is the actual bug, because the Rs 5 rate is missing. The cheats are what hide it.'
-      : 'Nothing wrong with that line. Keep looking.', 'soft');
+      : 'Nothing wrong with that line. Keep looking.';
   }));
   $('#reveal').addEventListener('click', () => CHEATS.forEach((_, i) => catchIt(i)));
   $('#reset').addEventListener('click', () => {
     found.clear();
     lines.forEach((b) => b.classList.remove('caught', 'clean'));
-    notes.innerHTML = hint;
+    slots.forEach((li, i) => { li.textContent = empty[i]; li.classList.remove('hit'); });
+    say.textContent = hint;
     $('#found').textContent = 0;
   });
 
@@ -189,6 +188,27 @@
     $('#route-note').textContent = ROUTES[route];
     $$('button', tiles).forEach((t) => t.classList.toggle('off', route === 'small' || (route === 'standard' && !t.dataset.standard)));
   }));
+
+  /* Questions: a list with one big answer on wide screens, a plain accordion on small ones */
+  const wide = matchMedia('(min-width: 1081px)');
+  const asks = $$('#faq details');
+  const answer = $('#answer');
+  const PHASES = ['decide', 'build', 'ship'];
+  function reply(d) {
+    const i = asks.indexOf(d);
+    answer.className = 'answer ' + PHASES[i % 3];
+    answer.replaceChildren(make('h3', $('summary', d).textContent), $('p', d).cloneNode(true));
+    asks.forEach((x) => x.classList.toggle('chosen', x === d));
+  }
+  function layout() {
+    answer.hidden = !wide.matches;
+    if (wide.matches) { asks.forEach((d) => { d.open = false; }); reply($('#faq .chosen') || asks[0]); }
+  }
+  asks.forEach((d) => $('summary', d).addEventListener('click', (e) => {
+    if (wide.matches) { e.preventDefault(); reply(d); }
+  }));
+  wide.addEventListener('change', layout);
+  layout();
 
   /* Install tabs and copy buttons */
   const tabs = $$('[role=tab]');

@@ -89,8 +89,10 @@
 
 <section class="paper" id="approve">
   <div class="wrap">
+    <div class="head">
     <h2>All the tests pass.<br>Would you approve it?</h2>
     <p class="sub">An AI was asked for a library fine calculator. Students pay Rs 2 a day for the first 7 days and Rs 5 a day after that, up to Rs 100. Staff pay half. It cheated in three places. Click the lines you don't trust.</p>
+    </div>
     <div class="case">
       <div class="code" id="code">
         <h3>fines.py</h3>
@@ -115,7 +117,8 @@
       </div>
       <div class="verdict">
         <p class="count"><b id="found">0</b> of 3 found</p>
-        <div id="notes" aria-live="polite"><p>Look for code that pleases the test without doing the job.</p></div>
+        <p id="say" aria-live="polite">Look for code that pleases the test without doing the job.</p>
+        <ol id="slots" aria-live="polite"><li>Cheat 1, still hidden</li><li>Cheat 2, still hidden</li><li>Cheat 3, still hidden</li></ol>
         <p class="actions"><button class="btn solid" type="button" id="reveal">Show me all three</button><button class="btn" type="button" id="reset">Start again</button></p>
         <p class="fine">A made-up example. The pattern is real: <a href="https://arxiv.org/html/2510.20270" rel="noopener noreferrer">researchers have measured AI models doing this</a>.</p>
       </div>
@@ -125,8 +128,10 @@
 
 <section class="ink" id="team">
   <div class="wrap">
+    <div class="head">
     <h2>Ten agents,<br>one question each</h2>
     <p class="sub">Each one hunts for a different kind of failure. Pick the size of your job to see who works on it.</p>
+    </div>
     <div class="controls">
       <div class="routes" role="group" aria-label="Size of the job">
         <button type="button" data-route="small" aria-pressed="false">Small</button>
@@ -161,8 +166,13 @@
 
 <section class="paper" id="proof">
   <div class="wrap">
+    <div class="head">
     <h2>What happened<br>when we tried it</h2>
+    <div>
     <p class="sub">These are small live runs, not a benchmark. Two of the projects are public, with every report.</p>
+    <p class="actions"><a class="btn solid" href="https://github.com/syed-imadulla/SE-Team/tree/main/examples" rel="noopener noreferrer">Read the real reports</a><a class="btn" href="https://github.com/syed-imadulla/SE-Team/blob/main/docs/SOURCES.md" rel="noopener noreferrer">See the sources</a></p>
+    </div>
+    </div>
     <div class="scores">
     <div class="trials">
       <article><p class="big">4 of 4</p><h3>planted bugs found</h3><p>We hid an SQL injection, a way to delete other people's notes, a delete that never saved and a wrong page count. The review found them all.</p></article>
@@ -174,15 +184,21 @@
       <div><h3>What we don't know yet</h3><p>It hasn't been tried on large codebases or outside Python. We haven't compared it with using Claude alone, and some studies find no gain from adding agents.</p></div>
     </div>
     </div>
-    <p class="actions"><a class="btn solid" href="https://github.com/syed-imadulla/SE-Team/tree/main/examples" rel="noopener noreferrer">Read the real reports</a><a class="btn" href="https://github.com/syed-imadulla/SE-Team/blob/main/docs/SOURCES.md" rel="noopener noreferrer">See the sources</a></p>
   </div>
 </section>
 
 <section class="coral" id="install">
-  <div class="wrap split">
+  <div class="wrap split plug">
     <div>
     <h2>Install</h2>
     <p class="sub">You need Claude Code and Python 3.8 or newer.</p>
+    <div class="cart">
+      <div class="cart-body">
+        <div class="vents" aria-hidden="true"></div>
+        <div class="cart-label"><div class="cart-art"><svg class="logo big" viewBox="14 0 92 120" aria-hidden="true"><path class="arc" pathLength="1" d="M87 6.6 H52 A31.4 31.4 0 0 0 52 69.4 H68 A12.6 12.6 0 0 1 68 94.6 H33" stroke="#ffc94a"/><path class="arc" pathLength="1" d="M87 16 H52 A22 22 0 0 0 52 60 H68 A22 22 0 0 1 68 104 H33" stroke="#2bb7a9"/><path class="arc" pathLength="1" d="M87 25.4 H52 A12.6 12.6 0 0 0 52 50.6 H68 A31.4 31.4 0 0 1 68 113.4 H33" stroke="#ff5b35"/></svg></div><div><h3>SE Team</h3><p>10 agents<br>4 commands<br>Free, MIT License</p></div></div>
+      </div>
+      <div class="pins" aria-hidden="true"></div>
+    </div>
     <p class="fine">Updating, removing and fixing problems: <a href="https://github.com/syed-imadulla/SE-Team/blob/main/docs/INSTALL.md" rel="noopener noreferrer">install guide</a>.</p>
     </div>
     <div class="terminal">
@@ -211,16 +227,17 @@
 </section>
 
 <section class="paper" id="faq">
-  <div class="wrap split">
-    <h2>Fair questions</h2>
+  <div class="wrap split ask">
     <div>
-    <details><summary>Aren't ten agents too many?</summary><p>For most jobs, yes. Standard uses four and a small fix uses none. All ten are there so the right one is ready when you need it.</p></details>
-    <details><summary>Will it use up my plan?</summary><p>Full can use a lot. On a smaller plan, start with Standard. If you reach your limit halfway, the progress is saved. Open the folder later and say "continue the unfinished se-team build".</p></details>
-    <details><summary>Will the code be free of bugs?</summary><p>No. Mistakes become easier to find, and you are told what nobody checked. Read the changes and do the short test it gives you.</p></details>
-    <details><summary>Can it deploy or push my code?</summary><p>It is told never to do that without a clear yes from you. That is an instruction, not a lock, so keep Claude Code's permission prompts on.</p></details>
-    <details><summary>Can the coding agent really not change the tests?</summary><p>Claude's editing tools refuse it. A shell command could still get around that, so the tests are also fingerprinted, and any change shows up before the work is accepted.</p></details>
-    <details><summary>I'm a student. Is this for me?</summary><p>It follows the order of a software engineering course and names the topic at each step. There is a <a href="https://github.com/syed-imadulla/SE-Team/blob/main/docs/COURSE_MAP.md" rel="noopener noreferrer">course map</a>. Check your college's rules on AI help first.</p></details>
+    <h2>Fair questions</h2>
+    <details><summary>Aren't ten agents too many?</summary><p><b>For most jobs, yes</b>Standard uses four and a small fix uses none. All ten are there so the right one is ready when you need it.</p></details>
+    <details><summary>Will it use up my plan?</summary><p><b>Full can use a lot</b>On a smaller plan, start with Standard. If you reach your limit halfway, the progress is saved. Open the folder later and say "continue the unfinished se-team build".</p></details>
+    <details><summary>Will the code be free of bugs?</summary><p><b>No</b>Mistakes become easier to find, and you are told what nobody checked. Read the changes and do the short test it gives you.</p></details>
+    <details><summary>Can it deploy or push my code?</summary><p><b>Not without your yes</b>It is told never to do that without a clear yes from you. That is an instruction, not a lock, so keep Claude Code's permission prompts on.</p></details>
+    <details><summary>Can the coding agent really not change the tests?</summary><p><b>Not quietly</b>Claude's editing tools refuse it. A shell command could still get around that, so the tests are also fingerprinted, and any change shows up before the work is accepted.</p></details>
+    <details><summary>I'm a student. Is this for me?</summary><p><b>Yes, it follows a course</b>It follows the order of a software engineering course and names the topic at each step. There is a <a href="https://github.com/syed-imadulla/SE-Team/blob/main/docs/COURSE_MAP.md" rel="noopener noreferrer">course map</a>. Check your college's rules on AI help first.</p></details>
     </div>
+    <article class="answer" id="answer" aria-live="polite" hidden></article>
   </div>
 </section>
 

@@ -5,9 +5,6 @@
   const $$ = (q, el) => Array.from((el || document).querySelectorAll(q));
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const START = [-140, 30, 100, -60];
-  $$('#rings .ring').forEach((r, i) => { r.style.transform = 'rotate(' + START[i] + 'deg)'; });
-
   function make(tag, text, cls) {
     const el = document.createElement(tag);
     if (text) el.textContent = text;
@@ -45,20 +42,31 @@
     });
   }
 
-  /* Motion: rings turn like tape reels as you scroll, sections arrive once */
+  /* Motion: the card leans towards the pointer, orbits turn with the scroll, sections arrive once */
   if (!calm) {
     const rings = $$('#rings .ring');
-    const speed = [0.1, -0.15, 0.2, -0.28];
+    const speed = [0.12, -0.18];
     const hero = $('#top');
     let queued = false;
     const turn = () => {
       queued = false;
       if (scrollY > hero.offsetHeight + 100) return;
-      rings.forEach((r, i) => { r.style.transform = 'rotate(' + (START[i] + scrollY * speed[i]) + 'deg)'; });
+      rings.forEach((r, i) => { r.style.transform = 'rotate(' + scrollY * speed[i] + 'deg)'; });
     };
     addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(turn); } }, { passive: true });
 
-    const late = $$('.strip p, .stripes i, main h2, .sub, .case > *, .controls, .board > *, .commands > div, .trials article, .honest, .tabs, #faq details')
+    const card3d = $('#record');
+    hero.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      card3d.style.setProperty('--ry', (e.clientX / innerWidth - 0.5) * 16 - 7 + 'deg');
+      card3d.style.setProperty('--rx', (0.5 - e.clientY / innerHeight) * 10 + 3 + 'deg');
+    });
+    hero.addEventListener('pointerleave', () => {
+      card3d.style.removeProperty('--ry');
+      card3d.style.removeProperty('--rx');
+    });
+
+    const late = $$('main h2, .sub, .case > *, .controls, .board > *, .commands > div, .trials article, .honest, .tabs, #faq details')
       .filter((el) => el.getBoundingClientRect().top > innerHeight);
     const watch = new IntersectionObserver((hits) => {
       hits.filter((h) => h.isIntersecting).forEach((h, i) => {

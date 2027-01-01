@@ -26,7 +26,7 @@
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top"><svg class="logo" viewBox="0 0 120 120" width="38" height="38" aria-hidden="true"><rect width="120" height="120" rx="26" fill="#0b4347"/><g transform="translate(60 60) scale(.86) translate(-60 -60)"><path class="arc" pathLength="1" d="M87 6.6 H52 A31.4 31.4 0 0 0 52 69.4 H68 A12.6 12.6 0 0 1 68 94.6 H33" stroke="#f8f5e4"/><path class="arc" pathLength="1" d="M87 16 H52 A22 22 0 0 0 52 60 H68 A22 22 0 0 1 68 104 H33" stroke="#dea937"/><path class="arc" pathLength="1" d="M87 25.4 H52 A12.6 12.6 0 0 0 52 50.6 H68 A31.4 31.4 0 0 1 68 113.4 H33" stroke="#ce4a1c"/></g></svg> SE Team</a>
+    <a class="brand" href="#top"><svg class="logo" viewBox="0 0 120 120" width="38" height="38" aria-hidden="true"><rect width="120" height="120" rx="26" fill="#0b4347"/><g transform="translate(60 60) scale(.86) translate(-60 -60)"><path class="arc" pathLength="1" d="M87 6.6 H52 A31.4 31.4 0 0 0 52 69.4 H68 A12.6 12.6 0 0 1 68 94.6 H33" stroke="#f8f5e4"/><path class="arc" pathLength="1" d="M87 16 H52 A22 22 0 0 0 52 60 H68 A22 22 0 0 1 68 104 H33" stroke="#f2b093"/><path class="arc" pathLength="1" d="M87 25.4 H52 A12.6 12.6 0 0 0 52 50.6 H68 A31.4 31.4 0 0 1 68 113.4 H33" stroke="#ce4a1c"/></g></svg> SE Team</a>
     <nav aria-label="Sections" id="links">
       <a href="#approve">Would you approve it?</a>
       <a href="#team">The team</a>
@@ -42,7 +42,6 @@
 <main id="main">
 
 <section class="hero" id="top">
-  <svg class="rings" id="rings" viewBox="0 0 800 800" aria-hidden="true"><circle class="ring r1" cx="400" cy="400" r="372" pathLength="100" stroke-dasharray="78 22"/><circle class="ring r2" cx="400" cy="400" r="316" pathLength="100" stroke-dasharray="70 30"/><circle class="ring r3" cx="400" cy="400" r="260" pathLength="100" stroke-dasharray="82 18"/><circle class="ring r4" cx="400" cy="400" r="204" pathLength="100" stroke-dasharray="66 34"/></svg>
   <div class="wrap hero-grid">
     <div>
       <h1>Plan it.<br>Prove it.<br><em>Then ship it.</em></h1>
@@ -51,6 +50,8 @@
       <p class="fine">Free and open source, by <a href="https://github.com/syed-imadulla" rel="noopener noreferrer">Syed Imadulla</a></p>
     </div>
 
+    <div class="stage">
+      <svg class="rings" id="rings" viewBox="0 0 800 800" aria-hidden="true"><g class="ring"><circle cx="400" cy="400" r="385"/><circle class="dot" cx="400" cy="15" r="8"/></g><g class="ring"><circle cx="400" cy="400" r="318"/><circle class="dot" cx="127" cy="237" r="8"/></g></svg>
     <figure class="record" id="record">
       <figcaption><b>Expense splitter</b><span>A real run, 28 minutes</span></figcaption>
       <ol>
@@ -64,14 +65,17 @@
         <li class="last"><span class="who">Release test</span><span class="what">Every requirement met</span><i>Go</i></li>
       </ol>
     </figure>
+    </div>
   </div>
 </section>
 
 <section class="strip" aria-label="What makes it different">
+  <div class="wrap strip-grid">
     <p><b>Tests come first</b>The agent that writes the code can't edit them.</p>
     <p><b>A second opinion</b>A different agent reviews the finished code.</p>
     <p><b>Proof, not promises</b>If something wasn't checked, the report says so.</p>
     <p><b>You decide</b>Scope, costly design choices and the release are yours.</p>
+  </div>
 </section>
 
 <section id="approve">
@@ -146,7 +150,6 @@
 </section>
 
 <section class="dark" id="proof">
-  <div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wrap">
     <h2>What happened<br><em>when we tried it</em></h2>
     <p class="sub">These are small live runs, not a benchmark. Two of the projects are public, with every report.</p>

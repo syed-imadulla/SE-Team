@@ -2,7 +2,7 @@
   <rect width="120" height="120" rx="26" fill="#0b4347"/>
   <g transform="translate(60 60) scale(.8) translate(-60 -60)" fill="none" stroke-width="9.8">
     <path d="M87 6.6 H52 A31.4 31.4 0 0 0 52 69.4 H68 A12.6 12.6 0 0 1 68 94.6 H33" stroke="#f8f5e4"/>
-    <path d="M87 16 H52 A22 22 0 0 0 52 60 H68 A22 22 0 0 1 68 104 H33" stroke="#dea937"/>
+    <path d="M87 16 H52 A22 22 0 0 0 52 60 H68 A22 22 0 0 1 68 104 H33" stroke="#f2b093"/>
     <path d="M87 25.4 H52 A12.6 12.6 0 0 0 52 50.6 H68 A31.4 31.4 0 0 1 68 113.4 H33" stroke="#ce4a1c"/>
   </g>
 </svg>

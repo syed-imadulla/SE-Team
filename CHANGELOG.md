@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0 (2027-01-01)
+Every agent and every command has now been run live. The trials found two faults, both fixed.
+
+- **Progress is saved at every step.** In the first Full trial the progress file was written only at the start and the end, so an interrupted build could not have resumed properly. A build stopped at Gate 1 has since been finished by a new session.
+- **Agents no longer write project files through the shell**, where the file guard can't see them. Several did in the Full trial. No test was altered, because the test lock checks that separately.
+- **Resuming checks the facts**: the saved status is compared with the reports, the tests and Git before work continues.
+- **Second worked example**: an expense splitter built with the whole team, in `examples/expense-splitter/`.
+- **Evidence table updated** with the new trials, including what they cost.
+
 ## 0.2.0 (2027-01-01)
 First public version.
 

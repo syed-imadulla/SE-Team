@@ -153,6 +153,8 @@ If the same problem survives two repair rounds, it stops and asks you.
 
 ## 👀 See a real run
 
+### Small: a fine calculator, with the Standard route
+
 We asked for a library fine calculator: *students pay Rs 2 a day for a week, then Rs 5, up to Rs 100, and staff pay half.*
 
 - The requirements engineer spotted what the request left open: **is the cap applied before or after halving?** That decides whether staff pay at most Rs 50 or Rs 100.
@@ -160,7 +162,16 @@ We asked for a library fine calculator: *students pay Rs 2 a day for a week, the
 - The reviewer planted **nine bugs** in a copy of the code. The tests caught all nine.
 - The release tester said **go with conditions**, because nobody had chosen a licence and some handover steps hadn't been run.
 
-Every file is in [`examples/`](examples/README.md), exactly as the agents left it.
+### Bigger: an expense splitter, with the whole team
+
+We asked for a command-line tool for flatmates, where *money must never be lost to rounding*.
+
+- The architect stored money as **whole paise**, never as decimals.
+- The test author's tests all passed, and then the system tester **still found five small defects** by using the program like a real person.
+- The release tester started from a clean copy, killed the program mid-save to check that no data was lost, and **rehearsed the rollback**.
+- It took **28 minutes** and about **$4**, and it is still a small program. That is the price of the full process.
+
+The requirements, designs, tests, code and reports are all in [`examples/`](examples/README.md).
 
 ---
 
@@ -172,10 +183,12 @@ What has been tried so far, and what hasn't:
 |---|---|---|
 | The developer agent can't edit tests with the editing tools | Tried in a live session: the test edit was refused, the code edit went through | ✅ confirmed |
 | A changed, added or deleted test is found | Automated tests, including an agent re-locking the tests to hide a change | ✅ tested on every push |
-| The Standard route works from start to finish | One live run on a small Python function | ✅ confirmed once |
-| The release check works | One live run with four agents | ✅ confirmed once |
-| The project-manager, the architect, the Full route, `fix` and `review` work well | They load and pass format checks | ⏳ not run live yet |
-| It works on a large project | | ⏳ not tried |
+| **Standard** works from start to finish | Two small Python functions. One was stopped at Gate 1 and finished by a new session | ✅ 2 runs |
+| **Full** works from start to finish | An expense-splitting tool with all ten agents: 57 tests pass, and system testing found five small defects that the earlier tests had missed | ✅ 1 run |
+| `fix` finds the cause, not just the symptom | One wrong grade was reported. It also found and fixed the three other places with the same mistake | ✅ 1 run |
+| `review` finds real bugs | We planted four: SQL injection, deleting other people's notes, an unsaved delete, a wrong page count. It found all four | ✅ 1 run |
+| `release` gives an honest answer | Said *go with conditions* and listed what it couldn't check | ✅ 1 run |
+| It works on a large or existing codebase, or outside Python | | ⏳ not tried |
 | It beats one Claude session without the plugin | Not compared. Published studies of other multi-agent setups often find **no gain** in coding ([sources](docs/SOURCES.md)) | ❓ unknown |
 
 That last row is why small jobs skip the team. What does have support is planning first, tests the coder can't change, and a separate reviewer, so that is where the effort goes.
@@ -199,7 +212,7 @@ FAIL: tests changed after locking
 modified: tests/test_fines.py
 ```
 
-The guard covers Claude's editing tools, not shell commands, which is why the lock exists too. `trace.py` proves that a test *mentions* a requirement, not that the test is good. That part is the reviewer's job.
+The guard covers Claude's editing tools, not shell commands. Agents are told not to write files through the shell, and the lock catches it if a test changes anyway. `trace.py` proves that a test *mentions* a requirement, not that the test is good. That part is the reviewer's job.
 
 ---
 

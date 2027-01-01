@@ -4,8 +4,8 @@
 
 | Version | Supported |
 |---|---|
-| 0.2.x | ✅ Yes |
-| < 0.2 | ❌ No |
+| 0.3.x | ✅ Yes |
+| < 0.3 | ❌ No |
 
 ## Reporting a Vulnerability
 
@@ -39,7 +39,7 @@ Out of scope: what your AI provider does with the code you send it, and bugs in 
 
 ## Known limits
 
-- **The guard covers Claude's editing tools, not the shell.** An agent that can run commands could still change a file that way. The test lock finds this for test files. For other files, read the diff.
+- **The guard covers Claude's editing tools, not the shell.** An agent that can run commands could still change a file that way, and in our first Full trial several did. Agents are now told to use only the editing tools, and followed that in the next trial, but it is an instruction, not a lock. The test lock finds this for test files. For other files, read the diff.
 - **If `python3` is missing, the guard doesn't run**, and edits go through as usual. Run `python3 scripts/doctor.py` to check.
 - **The security engineer is an AI reviewer.** It can miss things. Don't treat its PASS as a security audit.
 

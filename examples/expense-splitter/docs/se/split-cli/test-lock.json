@@ -1,0 +1,7 @@
+{
+  "tests/helpers.py": "ccccf222f6e601cbe9932e4ef70e31988a5da9e2892ef92b8bc849fa1fee2137",
+  "tests/test_cli.py": "6bd3822c0b5a7d27d85bfc79fb2b05520de24d8de87198b30b8eda0f9ecc5565",
+  "tests/test_core_settle.py": "4b4e42a24fc0158197fd496d2c65fc599fc301198582039b6c2adda9b271e63d",
+  "tests/test_nonfunctional.py": "6bdf7b8f4a4fa01d099ce2c10b7b085590d4717bfa5fbf485fe469b4d11a5e22",
+  "tests/test_store.py": "c38762b4049f16e2ae3d085e6601c45998f1122162297f23a4930e9c6ec063fb"
+}

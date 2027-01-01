@@ -1,0 +1,34 @@
+{
+  "slug": "split-cli",
+  "route": "full",
+  "phase": "gate3",
+  "increment": 1,
+  "start_commit": "dca6e52a832910f77e659c2b0ccbc9a3e943bcca",
+  "may_commit": true,
+  "commands": { "test": "python3 -m unittest discover -s tests", "test_new": "python3 -m unittest discover -s tests", "lint": "", "build": "", "run": "python3 -m split_cli" },
+  "gates": { "scope": "approved_in_advance", "design": "approved_in_advance", "release": "pending" },
+  "test_lock_digest": "d2cfa19a0534b289",
+  "repair_rounds": { "code_review_minors": 1, "qa_defects": 1 },
+  "requirements": [
+    { "id": "R1", "state": "verified", "evidence": "release-report.md, 5ba5ac9" },
+    { "id": "R2", "state": "verified", "evidence": "release-report.md, 5ba5ac9" },
+    { "id": "R3", "state": "verified", "evidence": "release-report.md, 5ba5ac9" },
+    { "id": "R4", "state": "verified", "evidence": "release-report.md, 5ba5ac9" },
+    { "id": "R5", "state": "verified", "evidence": "release-report.md, 5ba5ac9" },
+    { "id": "R6", "state": "verified", "evidence": "release-report.md, 5ba5ac9" },
+    { "id": "R7", "state": "verified", "evidence": "release-report.md, 5ba5ac9" },
+    { "id": "R8", "state": "verified", "evidence": "release-report.md, 5ba5ac9" },
+    { "id": "R9", "state": "verified", "evidence": "release-report.md, 5ba5ac9" },
+    { "id": "R10", "state": "verified", "evidence": "release-report.md, 5ba5ac9" },
+    { "id": "R11", "state": "verified", "evidence": "release-report.md, 5ba5ac9" }
+  ],
+  "decisions": ["Gates 1 and 2 approved in advance by user", "Local commits only, never push", "Data format version 1, whole paise", "Security mitigations S1-S3 adopted"],
+  "open_findings": [
+    "minor: AC-8.5 position test lacks a duplicate-key case",
+    "low: invisible characters can make look-alike names; zero-width joiner names refused",
+    "low: rejected text echoed at full length; some file errors show Python internals",
+    "trivial: --help to a full disk exits 120; a name containing ' pays ' confuses settle output",
+    "docs: runbook restore step fails at the before-restore copy if the live file is missing",
+    "awaiting user acceptance: large-file memory, symlink followed, forged entries, owner/ACL/hardlink loss, concurrent add, power loss"
+  ]
+}

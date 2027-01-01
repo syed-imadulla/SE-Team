@@ -12,7 +12,7 @@ You are the lead. You talk to the user, choose who works, pass files between age
 
 ## 1. Look, then choose a route
 
-Read the project enough to know its language, tests, conventions and state. If `docs/se/` holds unfinished work on this task, read its `status.json` and continue from there.
+Read the project enough to know its language, tests, conventions and state. If `docs/se/` holds unfinished work on this task, continue it: read `status.json`, then check it against the reports that exist, the tests and `git status`, because the work may have stopped before the status was saved. Tell the user where you are picking up. Do not redo finished phases.
 
 | Route | When | Who works |
 |---|---|---|
@@ -26,7 +26,7 @@ Tell the user the route, which specialists, and why, in two or three lines. Ment
 
 ## 2. Set up (Standard and Full)
 
-- Create `docs/se/<short-slug>/` with `brief.md` (the user's request in their own words, plus facts you found) and `status.json` in the shape shown at the end of this file. Only you edit `status.json`. Update it after every phase.
+- Create `docs/se/<short-slug>/` with `brief.md` (the user's request in their own words, plus facts you found) and `status.json` in the shape shown at the end of this file. Only you edit `status.json`. Save it **before you start each next agent and before you stop at a gate**: phase, gates, decisions, digest. The user's session can end at any moment, and this file is how the work survives.
 - If the folder is not a git repository, offer to run `git init`, because reviews need a diff. Without git, save a copy of the starting files outside the project for comparison.
 - Record the starting commit. Commit only if the user agreed to it.
 
@@ -38,7 +38,7 @@ Do not tell a reviewer or tester what you expect them to find, or pass along the
 
 ## 4. Phases
 
-Skip phases the route leaves out.
+Skip phases the route leaves out. Each time a report comes back: check it, save `status.json`, then start the next agent.
 
 **A. Requirements.** `requirements-engineer` writes `requirements.md`.
 On Full, `project-manager` then writes `plan.md`.

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#f5f2e1">
+<meta name="theme-color" content="#0b1f24">
 <title>SE Team · Plan it. Prove it. Then ship it.</title>
 <meta name="description" content="SE Team is a free Claude Code plugin with ten specialist agents that take software from idea to release. One writes the tests, one writes the code, and a different one checks it.">
 <link rel="canonical" href="https://syed-imadulla.github.io/SE-Team/">
@@ -19,6 +19,7 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -26,16 +27,17 @@
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top"><svg class="logo" viewBox="0 0 120 120" width="38" height="38" aria-hidden="true"><rect width="120" height="120" rx="26" fill="#0b4347"/><g transform="translate(60 60) scale(.86) translate(-60 -60)"><path class="arc" pathLength="1" d="M87 6.6 H52 A31.4 31.4 0 0 0 52 69.4 H68 A12.6 12.6 0 0 1 68 94.6 H33" stroke="#f8f5e4"/><path class="arc" pathLength="1" d="M87 16 H52 A22 22 0 0 0 52 60 H68 A22 22 0 0 1 68 104 H33" stroke="#f2b093"/><path class="arc" pathLength="1" d="M87 25.4 H52 A12.6 12.6 0 0 0 52 50.6 H68 A31.4 31.4 0 0 1 68 113.4 H33" stroke="#ce4a1c"/></g></svg> SE Team</a>
+    <a class="brand" href="#top"><svg class="logo" viewBox="14 0 92 120" width="36" height="46" aria-hidden="true"><path class="arc" pathLength="1" d="M87 6.6 H52 A31.4 31.4 0 0 0 52 69.4 H68 A12.6 12.6 0 0 1 68 94.6 H33" stroke="#ffc94a"/><path class="arc" pathLength="1" d="M87 16 H52 A22 22 0 0 0 52 60 H68 A22 22 0 0 1 68 104 H33" stroke="#2bb7a9"/><path class="arc" pathLength="1" d="M87 25.4 H52 A12.6 12.6 0 0 0 52 50.6 H68 A31.4 31.4 0 0 1 68 113.4 H33" stroke="#ff5b35"/></svg> SE Team</a>
     <nav aria-label="Sections" id="links">
-      <a href="#approve">Would you approve it?</a>
-      <a href="#team">The team</a>
-      <a href="#proof">Proof</a>
-      <a href="#install">Install</a>
-      <a href="#faq">FAQ</a>
+      <a class="key" href="#approve">Catch a cheat</a>
+      <a class="key" href="#team">Team</a>
+      <a class="key" href="#commands">Commands</a>
+      <a class="key" href="#proof">Proof</a>
+      <a class="key" href="#install">Install</a>
+      <a class="key" href="#faq">FAQ</a>
     </nav>
-    <a class="btn small" href="https://github.com/syed-imadulla/SE-Team" rel="noopener noreferrer">GitHub</a>
-    <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+    <a class="key go" href="https://github.com/syed-imadulla/SE-Team" rel="noopener noreferrer">GitHub</a>
+    <button class="key menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
   </div>
 </header>
 
@@ -44,28 +46,35 @@
 <section class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <h1>Plan it.<br>Prove it.<br><em>Then ship it.</em></h1>
+      <h1>Plan it.<br>Prove it.<br><span>Then ship it.</span></h1>
       <p class="lead">Ten specialist agents for Claude Code. One writes the tests, one writes the code, and a different one checks it.</p>
       <p class="actions"><a class="btn solid" href="#install">Install</a><a class="btn" href="#approve">Try to catch a cheat</a></p>
       <p class="fine">Free and open source, by <a href="https://github.com/syed-imadulla" rel="noopener noreferrer">Syed Imadulla</a></p>
     </div>
 
-    <div class="stage">
-      <svg class="rings" id="rings" viewBox="0 0 800 800" aria-hidden="true"><g class="ring"><circle cx="400" cy="400" r="385"/><circle class="dot" cx="400" cy="15" r="8"/></g><g class="ring"><circle cx="400" cy="400" r="318"/><circle class="dot" cx="127" cy="237" r="8"/></g></svg>
-    <figure class="record" id="record">
-      <figcaption><b>Expense splitter</b><span>A real run, 28 minutes</span></figcaption>
-      <ol>
-        <li><span class="who">Requirements</span><span class="what">11, each with a check</span><i>Done</i></li>
-        <li><span class="who">Design</span><span class="what">Money kept in whole paise</span><i>Done</i></li>
-        <li><span class="who">Tests</span><span class="what">Written before the code</span><i class="fail">Fail</i></li>
-        <li><span class="who">Code</span><span class="what">Makes those tests pass</span><i>Pass</i></li>
-        <li><span class="who">Review</span><span class="what">No blockers</span><i>Pass</i></li>
-        <li><span class="who">Security</span><span class="what">Three risks closed</span><i>Pass</i></li>
-        <li><span class="who">System test</span><span class="what">Five small defects, fixed</span><i>Pass</i></li>
-        <li class="last"><span class="who">Release test</span><span class="what">Every requirement met</span><i>Go</i></li>
-      </ol>
+    <figure class="rig" id="rig" aria-label="A real run of the team, from requirements to release">
+      <div class="body">
+        <div class="vents" aria-hidden="true"></div>
+        <div class="screen">
+          <p><b>Expense splitter</b><span>A real run, 28 minutes</span></p>
+          <ol>
+          <li class="decide"><b>Requirements</b><span>11, each with a check</span><i>Done</i></li>
+          <li class="decide"><b>Design</b><span>Money kept in whole paise</span><i>Done</i></li>
+          <li class="build"><b>Tests</b><span>Written before the code</span><i class="fail">Fail</i></li>
+          <li class="build"><b>Code</b><span>Makes those tests pass</span><i>Pass</i></li>
+          <li class="build"><b>Review</b><span>No blockers</span><i>Pass</i></li>
+          <li class="build"><b>Security</b><span>Three risks closed</span><i>Pass</i></li>
+          <li class="ship"><b>System test</b><span>Five small defects, fixed</span><i>Pass</i></li>
+          <li class="ship"><b>Release test</b><span>Every requirement met</span><i>Go</i></li>
+          </ol>
+        </div>
+        <div class="deck">
+          <ul aria-label="Colours"><li class="decide">Decide</li><li class="build">Build</li><li class="ship">Ship</li></ul>
+          <button type="button" id="rerun">Run it again</button>
+        </div>
+      </div>
+      <div class="slot"><div class="ticket"><strong>GO</strong><p><b>Release ticket</b>11 requirements met, 57 tests passing, 5 defects fixed</p></div></div>
     </figure>
-    </div>
   </div>
 </section>
 
@@ -78,12 +87,12 @@
   </div>
 </section>
 
-<section id="approve">
+<section class="paper" id="approve">
   <div class="wrap">
-    <h2>All the tests pass.<br><em>Would you approve it?</em></h2>
+    <h2>All the tests pass.<br>Would you approve it?</h2>
     <p class="sub">An AI was asked for a library fine calculator. Students pay Rs 2 a day for the first 7 days and Rs 5 a day after that, up to Rs 100. Staff pay half. It cheated in three places. Click the lines you don't trust.</p>
     <div class="case">
-      <div class="paper" id="code">
+      <div class="code" id="code">
         <h3>fines.py</h3>
         <div class="lines">
           <button type="button"><code>def fine(days, member):</code></button>
@@ -114,9 +123,9 @@
   </div>
 </section>
 
-<section id="team">
+<section class="ink" id="team">
   <div class="wrap">
-    <h2>Ten agents,<br><em>one question each</em></h2>
+    <h2>Ten agents,<br>one question each</h2>
     <p class="sub">Each one hunts for a different kind of failure. Pick the size of your job to see who works on it.</p>
     <div class="controls">
       <div class="routes" role="group" aria-label="Size of the job">
@@ -137,22 +146,24 @@
   </div>
 </section>
 
-<section id="commands">
+<section class="teal" id="commands">
   <div class="wrap">
     <h2>Four commands</h2>
-    <dl class="commands">
-      <div><dt><code>/se-team:build</code></dt><dd><b>Make something.</b> A feature or a whole project, from requirements to release.</dd></div>
-      <div><dt><code>/se-team:fix</code></dt><dd><b>Mend something.</b> It sees the bug for itself, finds the cause, and looks for the same mistake elsewhere.</dd></div>
-      <div><dt><code>/se-team:review</code></dt><dd><b>Check something.</b> Separate code and security reviews in one ranked list. Your code isn't touched.</dd></div>
-      <div><dt><code>/se-team:release</code></dt><dd><b>Decide something.</b> A go or no-go before a demo, a submission or a release.</dd></div>
-    </dl>
+    <p class="sub">Press a key to copy its command.</p>
+    <div class="keys">
+      <div><button type="button" class="bigkey" data-copy="/se-team:build"><small>/se-team:</small>build<span aria-live="polite"></span></button><h3>Make something</h3><p>A feature or a whole project, from requirements to release.</p></div>
+      <div><button type="button" class="bigkey" data-copy="/se-team:fix"><small>/se-team:</small>fix<span aria-live="polite"></span></button><h3>Mend something</h3><p>It sees the bug for itself, finds the cause, and looks for the same mistake elsewhere.</p></div>
+      <div><button type="button" class="bigkey" data-copy="/se-team:review"><small>/se-team:</small>review<span aria-live="polite"></span></button><h3>Check something</h3><p>Separate code and security reviews in one ranked list. Your code isn't touched.</p></div>
+      <div><button type="button" class="bigkey" data-copy="/se-team:release"><small>/se-team:</small>release<span aria-live="polite"></span></button><h3>Decide something</h3><p>A go or no-go before a demo, a submission or a release.</p></div>
+    </div>
   </div>
 </section>
 
-<section class="dark" id="proof">
+<section class="paper" id="proof">
   <div class="wrap">
-    <h2>What happened<br><em>when we tried it</em></h2>
+    <h2>What happened<br>when we tried it</h2>
     <p class="sub">These are small live runs, not a benchmark. Two of the projects are public, with every report.</p>
+    <div class="scores">
     <div class="trials">
       <article><p class="big">4 of 4</p><h3>planted bugs found</h3><p>We hid an SQL injection, a way to delete other people's notes, a delete that never saved and a wrong page count. The review found them all.</p></article>
       <article><p class="big">1 became 4</p><h3>wrong grades fixed</h3><p>We reported that 75 marks gave a B. It fixed that, then found the same mistake in three more places.</p></article>
@@ -162,14 +173,19 @@
       <div><h3>What it costs</h3><p>The expense splitter took 28 minutes and about $4 of usage. A tiny function took about 4 minutes and $0.77. Small jobs skip the team for this reason.</p></div>
       <div><h3>What we don't know yet</h3><p>It hasn't been tried on large codebases or outside Python. We haven't compared it with using Claude alone, and some studies find no gain from adding agents.</p></div>
     </div>
-    <p class="actions"><a class="btn light" href="https://github.com/syed-imadulla/SE-Team/tree/main/examples" rel="noopener noreferrer">Read the real reports</a><a class="btn ghost" href="https://github.com/syed-imadulla/SE-Team/blob/main/docs/SOURCES.md" rel="noopener noreferrer">See the sources</a></p>
+    </div>
+    <p class="actions"><a class="btn solid" href="https://github.com/syed-imadulla/SE-Team/tree/main/examples" rel="noopener noreferrer">Read the real reports</a><a class="btn" href="https://github.com/syed-imadulla/SE-Team/blob/main/docs/SOURCES.md" rel="noopener noreferrer">See the sources</a></p>
   </div>
 </section>
 
-<section id="install">
-  <div class="wrap narrow">
+<section class="coral" id="install">
+  <div class="wrap split">
+    <div>
     <h2>Install</h2>
     <p class="sub">You need Claude Code and Python 3.8 or newer.</p>
+    <p class="fine">Updating, removing and fixing problems: <a href="https://github.com/syed-imadulla/SE-Team/blob/main/docs/INSTALL.md" rel="noopener noreferrer">install guide</a>.</p>
+    </div>
+    <div class="terminal">
     <div class="tabs" role="tablist" aria-label="Where to install">
       <button role="tab" type="button" id="t1" aria-controls="p1" aria-selected="true">In Claude Code</button>
       <button role="tab" type="button" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">In a terminal</button>
@@ -190,19 +206,21 @@
       <p>The agents only run in Claude Code. For ChatGPT or another chat AI there is one long prompt that follows the same steps, without the file guard or the test lock.</p>
       <p><a class="btn" href="https://github.com/syed-imadulla/SE-Team/blob/main/docs/PROMPTS.md#without-the-plugin" rel="noopener noreferrer">Get the prompt</a></p>
     </div>
-    <p class="fine">Updating, removing and fixing problems: <a href="https://github.com/syed-imadulla/SE-Team/blob/main/docs/INSTALL.md" rel="noopener noreferrer">install guide</a>.</p>
+    </div>
   </div>
 </section>
 
-<section id="faq">
-  <div class="wrap narrow">
+<section class="paper" id="faq">
+  <div class="wrap split">
     <h2>Fair questions</h2>
+    <div>
     <details><summary>Aren't ten agents too many?</summary><p>For most jobs, yes. Standard uses four and a small fix uses none. All ten are there so the right one is ready when you need it.</p></details>
     <details><summary>Will it use up my plan?</summary><p>Full can use a lot. On a smaller plan, start with Standard. If you reach your limit halfway, the progress is saved. Open the folder later and say "continue the unfinished se-team build".</p></details>
     <details><summary>Will the code be free of bugs?</summary><p>No. Mistakes become easier to find, and you are told what nobody checked. Read the changes and do the short test it gives you.</p></details>
     <details><summary>Can it deploy or push my code?</summary><p>It is told never to do that without a clear yes from you. That is an instruction, not a lock, so keep Claude Code's permission prompts on.</p></details>
     <details><summary>Can the coding agent really not change the tests?</summary><p>Claude's editing tools refuse it. A shell command could still get around that, so the tests are also fingerprinted, and any change shows up before the work is accepted.</p></details>
     <details><summary>I'm a student. Is this for me?</summary><p>It follows the order of a software engineering course and names the topic at each step. There is a <a href="https://github.com/syed-imadulla/SE-Team/blob/main/docs/COURSE_MAP.md" rel="noopener noreferrer">course map</a>. Check your college's rules on AI help first.</p></details>
+    </div>
   </div>
 </section>
 
@@ -211,7 +229,7 @@
 <footer class="foot">
   <div class="wrap">
     <div>
-      <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="32" height="32"> SE Team</a>
+      <a class="brand" href="#top"><svg class="logo" viewBox="14 0 92 120" width="36" height="46" aria-hidden="true"><path class="arc" pathLength="1" d="M87 6.6 H52 A31.4 31.4 0 0 0 52 69.4 H68 A12.6 12.6 0 0 1 68 94.6 H33" stroke="#ffc94a"/><path class="arc" pathLength="1" d="M87 16 H52 A22 22 0 0 0 52 60 H68 A22 22 0 0 1 68 104 H33" stroke="#2bb7a9"/><path class="arc" pathLength="1" d="M87 25.4 H52 A12.6 12.6 0 0 0 52 50.6 H68 A31.4 31.4 0 0 1 68 113.4 H33" stroke="#ff5b35"/></svg> SE Team</a>
       <p>Designed and built by <a href="https://github.com/syed-imadulla" rel="noopener noreferrer">Syed Imadulla</a>.<br>© 2027, open source under the <a href="https://github.com/syed-imadulla/SE-Team/blob/main/LICENSE" rel="noopener noreferrer">MIT License</a>.</p>
     </div>
     <div>

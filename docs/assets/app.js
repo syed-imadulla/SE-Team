@@ -34,48 +34,35 @@
     if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { setMenu(false); menu.focus(); }
   });
 
-  /* Hero: the record fills in once, row by row */
-  if (!calm) {
-    $$('#record li').forEach((row, i) => {
-      row.style.animationDelay = 250 + i * 130 + 'ms';
-      row.classList.add('in');
-    });
+  /* Hero: the machine works through the run, then prints the ticket */
+  const rig = $('#rig');
+  const steps = $$('.screen li', rig);
+  let timers = [];
+  function run() {
+    timers.forEach(clearTimeout);
+    steps.forEach((li) => li.classList.add('todo'));
+    rig.classList.add('busy');
+    timers = steps.map((li, i) => setTimeout(() => li.classList.remove('todo'), 350 + i * 260));
+    timers.push(setTimeout(() => rig.classList.remove('busy'), 600 + steps.length * 260));
+  }
+  if (calm) $('#rerun').hidden = true;
+  else {
+    $('#rerun').addEventListener('click', run);
+    run();
   }
 
-  /* Motion: the card leans towards the pointer, orbits turn with the scroll, sections arrive once */
+  /* Sections arrive once */
   if (!calm) {
-    const rings = $$('#rings .ring');
-    const speed = [0.12, -0.18];
-    const hero = $('#top');
-    let queued = false;
-    const turn = () => {
-      queued = false;
-      if (scrollY > hero.offsetHeight + 100) return;
-      rings.forEach((r, i) => { r.style.transform = 'rotate(' + scrollY * speed[i] + 'deg)'; });
-    };
-    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(turn); } }, { passive: true });
-
-    const card3d = $('#record');
-    hero.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      card3d.style.setProperty('--ry', (e.clientX / innerWidth - 0.5) * 16 - 7 + 'deg');
-      card3d.style.setProperty('--rx', (0.5 - e.clientY / innerHeight) * 10 + 3 + 'deg');
-    });
-    hero.addEventListener('pointerleave', () => {
-      card3d.style.removeProperty('--ry');
-      card3d.style.removeProperty('--rx');
-    });
-
-    const late = $$('main h2, .sub, .case > *, .controls, .board > *, .commands > div, .trials article, .honest, .tabs, #faq details')
+    const late = $$('main h2, .sub, .case > *, .controls, .board > *, .keys > div, .scores, .terminal, details')
       .filter((el) => el.getBoundingClientRect().top > innerHeight);
     const watch = new IntersectionObserver((hits) => {
       hits.filter((h) => h.isIntersecting).forEach((h, i) => {
         const el = h.target;
         watch.unobserve(el);
-        el.style.transitionDelay = Math.min(i * 90, 360) + 'ms';
+        el.style.transitionDelay = Math.min(i * 60, 240) + 'ms';
         el.classList.add('seen');
         el.classList.remove('wait');
-        setTimeout(() => { el.classList.remove('seen'); el.style.transitionDelay = ''; }, 1900);
+        setTimeout(() => { el.classList.remove('seen'); el.style.transitionDelay = ''; }, 900);
       });
     }, { rootMargin: '0px 0px -6% 0px' });
     late.forEach((el) => { el.classList.add('wait'); watch.observe(el); });
@@ -147,6 +134,27 @@
     standard: 'One clear feature. Four agents. A risky part, such as login, brings in the right specialist too.',
     full: 'A new project or anything risky. The whole team, where there is work for them.'
   };
+  const ICONS = {
+    'Requirements engineer': 'M9 3h6v4H9z M15 5h3a1.5 1.5 0 0 1 1.5 1.5V21h-15V6.5A1.5 1.5 0 0 1 6 5h3 M8.5 12h7 M8.5 16h4',
+    'Project manager': 'M5 22V3 M5 4h14l-3.5 4.5L19 13H5',
+    'Architect': 'M12 3a2.2 2.2 0 1 0 0 4.4A2.2 2.2 0 1 0 12 3 M11 7.2 5.5 21 M13 7.2 18.5 21 M8 15.5c2.5 1.3 5.5 1.3 8 0',
+    'Test author': 'M8.5 3h7 M10 3v6.5L4.5 19a1.4 1.4 0 0 0 1.2 2h12.6a1.4 1.4 0 0 0 1.2-2L14 9.5V3 M7.5 15h9',
+    'Developer': 'M8 7l-5 5 5 5 M16 7l5 5-5 5 M13.5 5l-3 14',
+    'Code reviewer': 'M10.5 3.5a7 7 0 1 0 0 14a7 7 0 1 0 0-14 M15.8 15.8 21 21 M7.5 10.5l2.2 2.2 3.8-4',
+    'Security engineer': 'M12 22c5-2.2 8-5 8-10V5l-8-3-8 3v7c0 5 3 7.8 8 10z M12 8.5a2 2 0 1 0 0 4a2 2 0 1 0 0-4 M12 12.5V16',
+    'QA engineer': 'M8 9a4 4 0 0 1 8 0 M7 9h10v6a5 5 0 0 1-10 0z M12 9v11 M3 13h4 M17 13h4 M4 6l3 3.5 M20 6l-3 3.5 M4 20l3.5-3 M20 20l-3.5-3',
+    'Operations engineer': 'M3 4h18v7H3z M3 13h18v7H3z M7 7.5h.01 M7 16.5h.01 M12 7.5h5 M12 16.5h5',
+    'Release tester': 'M21 7.5 12 3 3 7.5v9L12 21l9-4.5z M3 7.5l9 4.5 9-4.5 M12 12v9'
+  };
+  function icon(name) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', ICONS[name]);
+    svg.append(path);
+    return svg;
+  }
   const tiles = $('#tiles');
   const card = $('#card');
 
@@ -155,13 +163,17 @@
     [['It hunts for', agent.hunt], ['It may write', agent.write]].forEach(([k, v]) => facts.append(make('dt', k), make('dd', v)));
     const run = make('p', '', 'run');
     run.append(make('b', 'In the expense splitter run'), agent.run);
-    card.replaceChildren(make('h3', agent.name), make('p', agent.q, 'q'), facts, run);
+    const head = make('header', '', agent.phase);
+    head.append(icon(agent.name), make('h3', agent.name));
+    card.replaceChildren(head, make('p', agent.q, 'q'), facts, run);
     $$('button', tiles).forEach((b) => b.setAttribute('aria-pressed', b.textContent === agent.name));
   }
   TEAM.forEach(([phase, agents]) => {
-    const row = make('div');
+    const row = make('div', '', phase.toLowerCase());
     agents.forEach((agent) => {
-      const b = make('button', agent.name);
+      agent.phase = phase.toLowerCase();
+      const b = make('button');
+      b.append(icon(agent.name), make('span', agent.name));
       b.type = 'button';
       b.dataset.standard = agent.on ? '1' : '';
       b.addEventListener('click', () => show(agent));
@@ -198,15 +210,20 @@
       next.focus();
     });
   });
-  $$('.copy').forEach((b) => b.addEventListener('click', async () => {
+  async function copy(text, done) {
+    try { await navigator.clipboard.writeText(text); done(true); } catch (err) { done(false); }
+  }
+  $$('.copy').forEach((b) => b.addEventListener('click', () => {
     const pre = b.previousElementSibling;
-    try {
-      await navigator.clipboard.writeText(pre.textContent);
-      b.textContent = 'Copied';
-    } catch (err) {
-      getSelection().selectAllChildren(pre);
-      b.textContent = 'Selected';
-    }
-    setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+    copy(pre.textContent, (ok) => {
+      if (!ok) getSelection().selectAllChildren(pre);
+      b.textContent = ok ? 'Copied' : 'Selected';
+      setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+    });
   }));
+  $$('.bigkey').forEach((b) => b.addEventListener('click', () => copy(b.dataset.copy, (ok) => {
+    const tag = $('span', b);
+    tag.textContent = ok ? 'Copied' : 'Could not copy';
+    setTimeout(() => { tag.textContent = ''; }, 1600);
+  })));
 })();

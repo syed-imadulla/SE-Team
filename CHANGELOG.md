@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.3 (2027-01-01)
+- **Bolder website and logo.** Every section has its own solid colour. Yellow means Decide, teal means Build and coral means Ship, in the logo and across the page.
+- Fonts on the website: Chakra Petch and IBM Plex, both under the SIL Open Font License.
+
 ## 0.3.2 (2027-01-01)
 - **New website**: [syed-imadulla.github.io/SE-Team](https://syed-imadulla.github.io/SE-Team/), with a small game where you try to catch an AI cheating on its tests.
 - **New logo, favicon and plugin icon**: an S made of three stripes, for plan, prove and ship.
